@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { GuidController } from './guid.controller';
 
-@Module({})
+@Module({
+    controllers: [GuidController],
+})
 export class GuidModule {}

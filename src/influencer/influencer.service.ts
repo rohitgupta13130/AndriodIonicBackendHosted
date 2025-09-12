@@ -43,7 +43,7 @@ export class InfluencerService {
     category: dto.category,
     followersCount: dto.followersCount,
     platform: dto.platform,
-    socialhandle: dto.socialhandle,
+    socialhandle: dto.socialHandle,
   });
 
   return newInfluencer.save();
