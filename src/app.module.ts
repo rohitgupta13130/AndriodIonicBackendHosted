@@ -6,6 +6,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
 import { GuidModule } from './guid/guid.module';
 import { GuidController } from './guid/guid.controller';
+import { InstagramModule } from './instagram/instagram.module';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
 
 
 
@@ -17,7 +20,14 @@ import { GuidController } from './guid/guid.controller';
     InfluencerModule,
     AuthModule,
     GuidModule,
+    InstagramModule,
    
+      // ServeStaticModule to serve uploads folder
+    ServeStaticModule.forRoot({
+    rootPath: join(process.cwd(), 'uploads'), // 👈 project root ka uploads
+    serveRoot: '/uploads',
+    }),
+
     ],
     
   controllers: [AppController],

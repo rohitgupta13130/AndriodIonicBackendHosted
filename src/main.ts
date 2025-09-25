@@ -1,9 +1,16 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { NestExpressApplication } from '@nestjs/platform-express';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  app.enableCors();
+
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  
+ 
+  app.enableCors({
+    origin: '*',
+  });
+
   await app.listen(process.env.PORT ?? 1000);
 }
 bootstrap();
