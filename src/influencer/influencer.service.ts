@@ -45,8 +45,8 @@ export class InfluencerService {
     platform: dto.platform,
     socialhandle: dto.socialHandle,
   });
-
-  return newInfluencer.save();
+  const created = new this.infuencerModel(newInfluencer);
+  return created.save();
 }
 
 
