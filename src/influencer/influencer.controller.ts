@@ -1,4 +1,4 @@
-import { Controller,Get, Post, Body, BadRequestException  } from '@nestjs/common';
+import { Controller,Get, Post, Body, BadRequestException, Param  } from '@nestjs/common';
 import { InfluencerService } from './influencer.service'; 
 import { Influencer } from 'src/schemas/influencer.schema';
 import { InfluencerRegistrationDto } from '../dtos/influencer-registration.dto';
@@ -12,6 +12,8 @@ export class InfluencerController {
     getALL(): Promise<Influencer[]>{
         return this.influencerService.findAll();
     }
+    
+ 
 
     @Post()
     async create(@Body() influencer: Partial<Influencer>) : Promise<Influencer>{

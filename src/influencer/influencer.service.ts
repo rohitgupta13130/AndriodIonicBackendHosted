@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { privateDecrypt } from 'crypto';
-import { Model } from 'mongoose';
+import { isValidObjectId, Model, Types } from 'mongoose';
 import { Influencer, InfluencerDocument } from '../schemas/influencer.schema';
 import { InfluencerRegistrationDto } from '../dtos/influencer-registration.dto';
 import * as bcrypt from 'bcrypt';
@@ -18,12 +18,41 @@ export class InfluencerService {
     return this.infuencerModel.find().exec();
   }
 
+   // ensure this method exists and returns the influencer doc
+  //  async findById(id: string): Promise<Influencer> {
+  //   if (!id) {
+  //     throw new BadRequestException('id is required');
+  //   }
+
+  //   // If the id is a string version of ObjectId, this verifies it
+  //   if (!isValidObjectId(id)) {
+  //     throw new BadRequestException('Invalid id format');
+  //   }
+
+  //   const influencer = await this.infuencerModel.findById(new Types.ObjectId(id)).exec();
+  //   if (!influencer) {
+  //     throw new NotFoundException(`Influencer with id ${id} not found`);
+  //   }
+
+  //   return influencer;
+  // }
+
+
+    async findById(id: string) {
+      if (!id) return null;
+      // returns a POJO (not Mongoose document) which your DashboardService expects
+      const doc = await this.infuencerModel.findById(id).lean().exec();
+      return doc;
+    }
+
+   
    async create(influencer: Influencer): Promise<Influencer> {
     const created = new this.infuencerModel(influencer);
     console.log('Service has been hit')
     return created.save();
   }
-
+  
+  
   async register(dto: InfluencerRegistrationDto): Promise<Influencer> {
   // Make sure frontend sends passwordHash
   if (!dto.passwordHash) {

@@ -9,6 +9,7 @@ import { GuidController } from './guid/guid.controller';
 import { InstagramModule } from './instagram/instagram.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
+import { DashboardModule } from './dashboard/dashboard.module';
 
 
 
@@ -27,6 +28,8 @@ import { join } from 'path';
     rootPath: join(process.cwd(), 'uploads'), // 👈 project root ka uploads
     serveRoot: '/uploads',
     }),
+   
+      DashboardModule,
 
     ],
     
