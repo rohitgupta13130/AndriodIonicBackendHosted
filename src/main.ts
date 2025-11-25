@@ -14,7 +14,7 @@ async function bootstrap() {
     const server = app.getHttpAdapter().getInstance();
     server.get('/_health', (_req, res) => res.send('ok'));
 
-    const port = parseInt(process.env.PORT ?? '10000', 10);
+    const port = parseInt(process.env.PORT ?? '1000', 10);
     await app.listen(port, '0.0.0.0');
     console.log(`🚀 Server listening on port ${port}`);
   } catch (err) {
