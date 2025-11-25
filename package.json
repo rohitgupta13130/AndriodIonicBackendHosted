@@ -6,7 +6,6 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-  "prebuild": "rimraf dist",
   "build": "nest build",
   "start": "node --enable-source-maps dist/main.js",
   "start:dev": "nest start --watch",
