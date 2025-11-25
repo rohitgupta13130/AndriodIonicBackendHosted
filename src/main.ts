@@ -11,6 +11,11 @@ async function bootstrap() {
     origin: '*',
   });
 
-  await app.listen(process.env.PORT ?? 1000);
+  // Render provides PORT environment variable
+  const port = parseInt(process.env.PORT || '1000', 10);
+
+  await app.listen(port, '0.0.0.0', () => {
+    console.log(`🚀 Server running on port ${port}`);
+  });
 }
 bootstrap();
