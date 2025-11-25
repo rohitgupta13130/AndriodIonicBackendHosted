@@ -11,7 +11,7 @@ async function bootstrap() {
     origin: '*',
   });
 
-  const port = process.env.PORT || 10000;
+  const port = process.env.PORT || 1000;
   await app.listen(port, '0.0.0.0');
 }
 bootstrap();
